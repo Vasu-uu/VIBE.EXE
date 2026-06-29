@@ -1,26 +1,141 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ─── CURSOR ─────────────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  cursor: none !important;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ─── BASE ───────────────────────────────────────────────────────────────── */
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: hidden;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #060611;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
+
+html { scroll-behavior: smooth; }
+
+/* ─── GRAIN OVERLAY ──────────────────────────────────────────────────────── */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9990;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+}
+
+/* ─── SCROLLBAR ──────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.08); border-radius: 2px; }
+
+canvas { pointer-events: none; }
+main { min-height: 100vh; overflow: hidden; }
+
+/* ─── AURORA BLOB ANIMATIONS ─────────────────────────────────────────────── */
+@keyframes aurora-1 {
+  0%,100% { transform: translate(0,0) scale(1); }
+  25%      { transform: translate(5%,-6%) scale(1.08); }
+  55%      { transform: translate(-4%,7%) scale(0.96); }
+  78%      { transform: translate(7%,3%) scale(1.04); }
+}
+@keyframes aurora-2 {
+  0%,100% { transform: translate(0,0) scale(1); }
+  30%     { transform: translate(-6%,5%) scale(1.1); }
+  62%     { transform: translate(5%,-6%) scale(0.94); }
+  82%     { transform: translate(-3%,3%) scale(1.05); }
+}
+@keyframes aurora-3 {
+  0%,100% { transform: translate(0,0) scale(1); }
+  20%     { transform: translate(4%,6%) scale(1.06); }
+  56%     { transform: translate(-5%,-4%) scale(1.09); }
+  82%     { transform: translate(3%,-6%) scale(0.96); }
+}
+
+.aurora-1 { animation: aurora-1 14s ease-in-out infinite; }
+.aurora-2 { animation: aurora-2 18s ease-in-out infinite; }
+.aurora-3 { animation: aurora-3 22s ease-in-out infinite; }
+
+/* ─── GLITCH ─────────────────────────────────────────────────────────────── */
+@keyframes glitch-clip {
+  0%,88%,100% { clip-path: inset(0 0 100% 0); transform: translate(0); }
+  90%  { clip-path: inset(22% 0 58% 0); transform: translate(-5px,0); }
+  92%  { clip-path: inset(62% 0 14% 0); transform: translate(5px,0); }
+  94%  { clip-path: inset(38% 0 48% 0); transform: translate(-3px,0); }
+  96%  { clip-path: inset(8%  0 82% 0); transform: translate(3px,0); }
+  98%  { clip-path: inset(55% 0 28% 0); transform: translate(-4px,0); }
+}
+@keyframes glitch-clip2 {
+  0%,88%,100% { clip-path: inset(0 0 100% 0); transform: translate(0); }
+  89%  { clip-path: inset(40% 0 40% 0); transform: translate(5px,0); color: #00ffcc; }
+  91%  { clip-path: inset(70% 0 8%  0); transform: translate(-4px,0); color: #ff00ff; }
+  93%  { clip-path: inset(15% 0 72% 0); transform: translate(3px,0); }
+  95%  { clip-path: inset(48% 0 35% 0); transform: translate(-5px,0); }
+  97%  { clip-path: inset(5%  0 88% 0); transform: translate(4px,0); }
+}
+
+.glitch-layer-1 { animation: glitch-clip  9s steps(1) infinite; }
+.glitch-layer-2 { animation: glitch-clip2 9s steps(1) infinite 0.05s; }
+
+/* ─── SHIMMER TEXT ───────────────────────────────────────────────────────── */
+@keyframes shimmer-move {
+  from { background-position: -300% center; }
+  to   { background-position:  300% center; }
+}
+.text-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255,255,255,0.55) 0%,
+    rgba(255,255,255,1)    28%,
+    rgba(200,150,255,1)    50%,
+    rgba(100,200,255,1)    68%,
+    rgba(255,255,255,0.55) 100%
+  );
+  background-size: 300% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer-move 5s linear infinite;
+}
+
+/* ─── BORDER GLOW ANIMATION ─────────────────────────────────────────────── */
+@keyframes glow-border {
+  0%,100% { opacity: 0.5; }
+  50%     { opacity: 1; }
+}
+
+/* ─── LOADING RING ───────────────────────────────────────────────────────── */
+@keyframes spin-slow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes spin-rev  { from { transform: rotate(0deg); } to { transform: rotate(-360deg); } }
+@keyframes ping-dot {
+  0%    { transform: scale(0.8); opacity: 1; }
+  100%  { transform: scale(2.4); opacity: 0; }
+}
+
+.spin-slow { animation: spin-slow 3s linear infinite; }
+.spin-rev  { animation: spin-rev  2s linear infinite; }
+
+/* ─── CHIP HOVER UNDERLINE ───────────────────────────────────────────────── */
+.chip-hover {
+  position: relative;
+  overflow: hidden;
+}
+.chip-hover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(139,92,246,0.15), rgba(59,130,246,0.15));
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.chip-hover:hover::after { opacity: 1; }

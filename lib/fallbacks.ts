@@ -1,0 +1,70 @@
+import { VibeProfile } from "./gemini";
+
+export const FALLBACK_VIBES: VibeProfile[] = [
+  {
+    vibeName: "Golden Hour Reverie",
+    palette: {
+      background: "#1a0a00",
+      surface: "#2e1a08",
+      primary: "#f5a623",
+      accent: "#ff6b35",
+      text: "#fde8c8",
+    },
+    textMode: "light",
+    fontPairing: "serif-elegant",
+    layoutStyle: "cozy-cottage",
+    headline: "Warmth finds you, right here.",
+    subheadline: "Some moments are meant to last forever in golden light.",
+    affirmations: [
+      "You are exactly enough.",
+      "This glow is yours to keep.",
+      "Let the warmth settle in.",
+    ],
+    cta: "Stay a while",
+    emoji: "🌅",
+  },
+  {
+    vibeName: "Midnight Grid Panic",
+    palette: {
+      background: "#050510",
+      surface: "#0d0d2b",
+      primary: "#00ff9f",
+      accent: "#ff00ff",
+      text: "#c8f0ff",
+    },
+    textMode: "light",
+    fontPairing: "mono-glitch",
+    layoutStyle: "cyberpunk-glow",
+    headline: "SYSTEM OVERLOAD. YOU'RE STILL HERE.",
+    subheadline: "The deadline is a construct. Your mind is the mainframe.",
+    affirmations: [
+      "ERROR 404: limits not found.",
+      "You compile under pressure.",
+      "Ship it. Ship yourself.",
+    ],
+    cta: "RUN_VIBE.exe",
+    emoji: "⚡",
+  },
+  {
+    vibeName: "Soft Cloud Float",
+    palette: {
+      background: "#fdf0ff",
+      surface: "#ffffff",
+      primary: "#c084fc",
+      accent: "#f9a8d4",
+      text: "#4a3060",
+    },
+    textMode: "dark",
+    fontPairing: "rounded-playful",
+    layoutStyle: "pastel-dream",
+    headline: "Float above it all today.",
+    subheadline: "Everything is lighter when you give yourself permission to drift.",
+    affirmations: [
+      "You deserve softness.",
+      "Dreaming is productive too.",
+      "Float, don't fight it.",
+    ],
+    cta: "Drift with me",
+    emoji: "🌸",
+  },
+];
