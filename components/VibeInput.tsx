@@ -167,11 +167,11 @@ export default function VibeInput({ onSubmit }: Props) {
         >
           {/* Gradient border wrapper */}
           <div className="relative rounded-2xl p-[1.5px]" style={{
-            background: focused
+            backgroundImage: focused
               ? "linear-gradient(135deg, #7c3aed, #0ea5e9, #ec4899, #7c3aed)"
               : "linear-gradient(135deg, rgba(255,255,255,0.08), rgba(255,255,255,0.04))",
-            transition: "background 0.4s",
             backgroundSize: "300% 300%",
+            transition: "background-image 0.4s",
           }}>
             {focused && (
               <motion.div
